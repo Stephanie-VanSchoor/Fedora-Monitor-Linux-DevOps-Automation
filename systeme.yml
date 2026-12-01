@@ -1,0 +1,17 @@
+---
+- name: Diagnostic Linux
+  hosts: local
+  gather_facts: true
+
+  tasks:
+    - name: Afficher le nom de la machine
+      ansible.builtin.debug:
+        msg: "Machine : {{ ansible_hostname }}"
+
+    - name: Afficher la distribution
+      ansible.builtin.debug:
+        msg: "OS : {{ ansible_distribution }} {{ ansible_distribution_version }}"
+
+    - name: Afficher le noyau
+      ansible.builtin.debug:
+        msg: "Kernel : {{ ansible_kernel }}"

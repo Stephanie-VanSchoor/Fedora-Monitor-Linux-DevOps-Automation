@@ -1,0 +1,29 @@
+
+---
+- name: Vérifier que le système est Fedora
+  ansible.builtin.assert:
+    that:
+      - ansible_facts['distribution'] == "Fedora"
+    fail_msg: "Ce rôle est réservé à Fedora."
+
+- name: Vérifier le noyau actif
+  ansible.builtin.command: uname -r
+  register: kernel_version
+  changed_when: false
+
+- name: Afficher le noyau
+  ansible.builtin.debug:
+    msg: "Noyau actif : {{ kernel_version.stdout }}"
+
+- name: Installer les outils d'administration
+  ansible.builtin.dnf:
+    name: "{{ outils_administration }}"
+    state: present
+- name: Déployer la configuration Chrony
+  ansible.builtin.template:
+    src: chrony.conf.j2
+    dest: /etc/chrony.conf
+    owner: root
+    group: root
+    mode: '0644'
+  notify: Redémarrer chronyd

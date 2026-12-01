@@ -1,0 +1,9 @@
+
+---
+- name: Administration Fedora avec un rôle Ansible
+  hosts: local
+  become: true
+  gather_facts: true
+
+  roles:
+    - systeme

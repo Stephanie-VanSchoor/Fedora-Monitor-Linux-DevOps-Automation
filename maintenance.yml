@@ -1,0 +1,56 @@
+
+---
+- name: Maintenance Fedora
+  hosts: local
+  become: true
+  gather_facts: true
+
+  tasks:
+    - name: Vérifier que le système est Fedora
+      ansible.builtin.assert:
+        that:
+          - ansible_facts['distribution'] == "Fedora"
+        fail_msg: "Ce playbook est prévu pour Fedora."
+
+    - name: Mettre à jour tous les paquets
+      ansible.builtin.dnf:
+        name: "*"
+        state: latest
+        update_cache: true
+
+    - name: Installer les outils d'administration
+      ansible.builtin.dnf:
+        name:
+          - htop
+          - ncdu
+          - vim-enhanced
+          - git
+          - curl
+          - wget
+          - smartmontools
+          - lsof
+          - bind-utils
+          - bash-completion
+        state: present
+
+    - name: Vérifier la version du noyau
+      ansible.builtin.command: uname -r
+      register: kernel_version
+      changed_when: false
+
+    - name: Afficher le noyau actif
+      ansible.builtin.debug:
+        msg: "Noyau actif : {{ kernel_version.stdout }}"
+    - name: Installer les outils Python
+      ansible.builtin.dnf:
+        name:
+          - python3-pip
+          - python3-devel
+          - python3-psutil
+          - python3-pyyaml
+        state: present
+
+    - name: Installer Suricata
+      ansible.builtin.dnf:
+        name: suricata
+        state: present
